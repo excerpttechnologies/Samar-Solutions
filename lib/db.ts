@@ -6,7 +6,7 @@ import { SCHEMA_SQL } from './schema.mjs'
 export const DATABASE_PATH = process.env.DATABASE_PATH
   ? path.isAbsolute(process.env.DATABASE_PATH)
     ? process.env.DATABASE_PATH
-    : path.join(process.cwd(), process.env.DATABASE_PATH)
+    : path.join(/*turbopackIgnore: true*/ process.cwd(), process.env.DATABASE_PATH)
   : path.join(process.cwd(), 'data', 'samar.db')
 
 type GlobalWithDb = typeof globalThis & { __samarDb?: DatabaseSync }

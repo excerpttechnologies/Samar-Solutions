@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react'
+import { Check, Compass, MapPin, PackageCheck, Settings, Wrench } from 'lucide-react'
 import { projectJourney } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -42,38 +42,61 @@ export function AudienceList({ items, columns = 3 }: { items: string[]; columns?
 
 export function JourneySteps({ tone = 'default' }: { tone?: 'default' | 'ink' }) {
   const ink = tone === 'ink'
+  const icons = [MapPin, Compass, PackageCheck, Wrench, Settings]
   return (
-    <ol className="relative grid gap-6 md:grid-cols-5 md:gap-4">
+    <div className="relative">
       <div
         aria-hidden="true"
         className={cn(
-          'absolute left-5 top-5 hidden h-px md:block',
-          ink ? 'bg-ink-foreground/15' : 'bg-border',
+          'absolute left-[10%] right-[10%] top-11 hidden h-px xl:block',
+          ink ? 'bg-ink-foreground/20' : 'bg-primary/20',
         )}
-        style={{ right: '10%' }}
       />
-      {projectJourney.map((s) => (
-        <li key={s.step} className="relative">
-          <div
-            className={cn(
-              'relative z-10 flex size-11 items-center justify-center rounded-2xl font-mono text-sm font-semibold shadow-sm',
-              ink ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground',
-            )}
-          >
-            {s.step}
-          </div>
-          <h3 className={cn('mt-5 text-lg font-bold tracking-tight', ink && 'text-ink-foreground')}>{s.title}</h3>
-          <p
-            className={cn(
-              'mt-2 text-sm leading-relaxed',
-              ink ? 'text-ink-foreground/72' : 'text-muted-foreground',
-            )}
-          >
-            {s.body}
-          </p>
-        </li>
-      ))}
-    </ol>
+      <ol className="grid gap-5 md:grid-cols-2 xl:grid-cols-5 xl:gap-4">
+        {projectJourney.map((s, index) => {
+          const Icon = icons[index]
+
+          return (
+            <li
+              key={s.step}
+              className={cn(
+                'relative rounded-2xl border p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg md:p-6',
+                ink ? 'border-white/10 bg-white/5' : 'border-primary/10 bg-white',
+              )}
+            >
+              {index < projectJourney.length - 1 && (
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute bottom-[-1.5rem] left-[2.75rem] top-[2.75rem] w-px md:hidden',
+                    ink ? 'bg-white/15' : 'bg-primary/20',
+                  )}
+                />
+              )}
+              <div className="flex items-start gap-4 xl:flex-col xl:items-center xl:text-center">
+                <span
+                  className={cn(
+                    'relative z-10 inline-flex size-12 shrink-0 items-center justify-center rounded-2xl shadow-sm',
+                    ink ? 'bg-accent text-accent-foreground' : 'bg-primary text-primary-foreground',
+                  )}
+                >
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <div>
+                  <p className={cn('font-mono text-xs font-bold tracking-[0.16em]', ink ? 'text-accent' : 'text-emerald')}>
+                    {s.step}
+                  </p>
+                  <h3 className={cn('mt-1 text-lg font-bold tracking-tight', ink && 'text-ink-foreground')}>{s.title}</h3>
+                  <p className={cn('mt-2 text-sm leading-relaxed', ink ? 'text-ink-foreground/72' : 'text-muted-foreground')}>
+                    {s.body}
+                  </p>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ol>
+    </div>
   )
 }
 
@@ -87,13 +110,13 @@ export function Disclaimer({ children }: { children: React.ReactNode }) {
 
 export function CtaBand({
   title = "Let's Build a Smarter Energy Future Together.",
-  body = 'Tell us about your site and requirements. Our team will help you plan the right solar, EV charging, or EPC solution.',
+  body = 'Tell us about your site and requirements. Our team will help you plan the right solar or EV charging solution.',
 }: {
   title?: string
   body?: string
 }) {
   return (
-    <section aria-labelledby="cta-band-title" className="relative overflow-hidden bg-[#073b70] py-20 text-ink-foreground md:py-24">
+    <section aria-labelledby="cta-band-title" className="relative overflow-hidden bg-[#073b70] py-10 text-ink-foreground md:py-14">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,#073b70_0%,#00529b_45%,#239b68_70%,#0b2a4a_100%)]" />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.14),transparent_38%),radial-gradient(ellipse_at_bottom_right,rgba(243,154,50,0.22),transparent_35%)]" />
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.1] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:56px_56px]" />

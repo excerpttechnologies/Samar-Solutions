@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { BriefcaseBusiness, HardHat, Leaf, Users } from 'lucide-react'
 import { PageHero } from '@/components/page-hero'
-import { PlaceholderNote } from '@/components/placeholder-note'
 import { Section, SectionHeading } from '@/components/section'
 
 export const metadata: Metadata = {
@@ -77,10 +76,6 @@ export default function CareersPage() {
               <p className="mt-3 leading-relaxed text-white/75">
                 Current openings and the application process will be published here when available.
               </p>
-              <PlaceholderNote tone="dark" className="mt-6">
-                Add open roles and the approved application method (e.g. careers email or application form).
-                No application inbox is configured yet.
-              </PlaceholderNote>
               <div className="mt-6 rounded-2xl border border-dashed border-white/20 bg-white/5 p-5 text-sm leading-relaxed text-white/75">
                 <p className="font-semibold text-white">Interested in working with SAMAR?</p>
                 <p className="mt-2">Verified job opportunities and application instructions will be shared here. Please do not assume current vacancies unless published.</p>

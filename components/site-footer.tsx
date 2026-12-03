@@ -1,19 +1,11 @@
 import Link from 'next/link'
-import { Phone } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { phones } from '@/lib/contact'
 import { mainNav, serviceNav, site } from '@/lib/site'
-import type { SiteSettings } from '@/lib/types'
 import { BrandLogo } from './brand-logo'
-import { PlaceholderNote } from './placeholder-note'
 import { SocialLinks } from './social-links'
 
-export function SiteFooter({ settings }: { settings?: SiteSettings }) {
-  const { email, address } = settings
-    ? { email: settings.email, address: settings.address }
-    : site.contact
-  const partnership = settings?.partnership ?? site.partnership
-  const hasContact = Boolean(email || address)
-
+export function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-[#00529b]/10 bg-[#f5f7fa] text-[#243447]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,82,155,0.06),transparent_45%),radial-gradient(ellipse_at_bottom_left,rgba(35,155,104,0.07),transparent_40%)]" />
@@ -24,7 +16,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings }) {
             Engineering, procurement, and construction for solar rooftop systems, EV charging
             infrastructure, and renewable-energy projects. Established in {site.established}.
           </p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">{partnership}</p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">{site.partnership}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {phones.map((item) => (
               <a
@@ -57,7 +49,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings }) {
           <h2 className="text-xs font-semibold uppercase tracking-[0.2em] text-[#00529b]">Company</h2>
           <ul className="mt-5 space-y-3 text-sm">
             {mainNav
-              .filter((i) => !['/', '/solar-solutions', '/ev-charging-solutions', '/epc-services'].includes(i.href))
+              .filter((i) => !['/', '/solar-solutions', '/ev-charging-solutions'].includes(i.href))
               .map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-[#243447]/80 transition-colors hover:text-[#00529b]">
@@ -78,14 +70,19 @@ export function SiteFooter({ settings }: { settings?: SiteSettings }) {
                 </a>
               </p>
             ))}
-            {address && <p className="whitespace-pre-line">{address}</p>}
-            {email && <p>{email}</p>}
+            <p>
+              <a
+                href={`mailto:${site.contact.email}`}
+                className="inline-flex items-start gap-2 font-semibold text-[#073b70] transition-colors hover:text-[#00529b]"
+              >
+                <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#239b68]" />
+                <span>
+                  <span className="block">Email Us</span>
+                  <span className="font-normal">{site.contact.email}</span>
+                </span>
+              </a>
+            </p>
           </address>
-          {!hasContact && (
-            <PlaceholderNote className="mt-4">
-              Office address and email to be added in Admin → Website Settings.
-            </PlaceholderNote>
-          )}
           <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
             <li><span className="cursor-default">Privacy Policy</span></li>
             <li><span className="cursor-default">Terms</span></li>
@@ -95,7 +92,7 @@ export function SiteFooter({ settings }: { settings?: SiteSettings }) {
       <div className="relative border-t border-[#00529b]/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between md:px-6">
           <p>© {new Date().getFullYear()} {site.legalName} All Rights Reserved.</p>
-          <p>Solar • EV Charging • EPC • Sustainable Infrastructure</p>
+          <p>Solar Rooftop • EV Charging • Sustainable Infrastructure</p>
         </div>
       </div>
     </footer>

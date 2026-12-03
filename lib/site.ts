@@ -8,13 +8,9 @@ export const site = {
   legalName: 'SAMAR SOLUTIONS INDIA PVT. LTD.',
   established: 2013,
   partnership: 'Authorized Channel Partner of TATA Power Renewable Energy Ltd.',
-  /**
-   * Contact details have not been supplied. Fill these in before launch;
-   * any value left as null renders as a clearly labelled placeholder.
-   */
   contact: {
     phone: CONTACT.primary.display as string | null,
-    email: null as string | null,
+    email: 'samarsolutions221@gmail.com',
     address: null as string | null,
     hours: null as string | null,
   },
@@ -48,7 +44,6 @@ export const mainNav = [
   { href: '/about', label: 'About Us' },
   { href: '/solar-solutions', label: 'Solar Rooftop' },
   { href: '/ev-charging-solutions', label: 'EV Charging' },
-  { href: '/epc-services', label: 'EPC Services' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/careers', label: 'Careers' },
 ] as const
@@ -56,7 +51,6 @@ export const mainNav = [
 export const serviceNav = [
   { href: '/solar-solutions', label: 'Solar Rooftop Solutions' },
   { href: '/ev-charging-solutions', label: 'EV Charging Infrastructure' },
-  { href: '/epc-services', label: 'EPC Services' },
 ] as const
 
 export const solarAudiences = [
@@ -180,7 +174,7 @@ export const projectJourney = [
   },
   {
     step: '04',
-    title: 'Install & commission',
+    title: 'Install & Commission',
     body: 'We install, test, and commission the system before handing it over.',
   },
   {
@@ -216,7 +210,6 @@ export const differentiators = [
 export const interestOptions = [
   'Solar rooftop solutions',
   'EV charging infrastructure',
-  'EPC services',
   'Operations & maintenance',
   'Other / not sure yet',
 ]

@@ -1,17 +1,15 @@
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { getSiteSettings } from '@/lib/settings'
+import { site } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings()
-
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader partnership={settings.partnership ?? undefined} />
+      <SiteHeader partnership={site.partnership} />
       <main id="main" className="min-h-[60vh]">{children}</main>
-      <SiteFooter settings={settings} />
+      <SiteFooter />
     </>
   )
 }

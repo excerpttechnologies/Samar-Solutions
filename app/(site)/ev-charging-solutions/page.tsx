@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { BatteryCharging, Building2, CarFront, PlugZap, ShieldCheck, Truck } from 'lucide-react'
-import { AudienceList, CtaBand, Disclaimer, ScopeGrid } from '@/components/blocks'
+import { CtaBand, Disclaimer } from '@/components/blocks'
 import { CtaLink } from '@/components/cta-link'
 import { PageHero } from '@/components/page-hero'
 import { Section, SectionHeading } from '@/components/section'
 import { CONTACT } from '@/lib/contact'
-import { evAudiences, evScope } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'EV Charging Solutions',
@@ -64,35 +63,6 @@ export default function EvPage() {
         </div>
       </Section>
 
-      <Section tone="soft" labelledBy="ev-scope-title" className="bg-[linear-gradient(135deg,#073b70_0%,#239b68_45%,#0b2a4a_100%)]">
-        <SectionHeading
-          id="ev-scope-title"
-          tone="ink"
-          eyebrow="What We Offer"
-          title="Chargers, electrical infrastructure, and ongoing support"
-          intro="From choosing the right charger to keeping it in working order, we support the full lifecycle."
-          align="center"
-        />
-        <div className="mt-12">
-          <ScopeGrid items={evScope} />
-        </div>
-      </Section>
-
-      <Section labelledBy="ev-who-title" className="bg-[linear-gradient(180deg,#ffffff_0%,#eef4fb_100%)]">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
-          <SectionHeading
-            id="ev-who-title"
-            eyebrow="Who It’s For"
-            title="Charging for residents, employees, fleets, and the public"
-            intro="EV charging infrastructure can serve a wide range of users and site types depending on location and demand."
-            className="lg:col-span-4"
-          />
-          <div className="lg:col-span-8">
-            <AudienceList items={evAudiences} columns={2} />
-          </div>
-        </div>
-      </Section>
-
       <Section tone="ink" labelledBy="ev-install-title" className="overflow-hidden">
         <div className="relative grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
@@ -133,8 +103,8 @@ export default function EvPage() {
               <CtaLink href={`tel:${CONTACT.primary.tel}`} arrow>
                 Call Our Team
               </CtaLink>
-              <CtaLink href="/epc-services" variant="outline">
-                How We Deliver Projects
+              <CtaLink href="/about" variant="outline">
+                View Our Project Journey
               </CtaLink>
             </div>
           </div>

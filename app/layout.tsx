@@ -10,12 +10,13 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://samarsolutions.in'),
   title: {
     default: 'The Future of Energy Is Solar | SAMAR Solutions',
     template: `%s | ${site.name}`,
   },
-  description:
-    'Solar rooftop, EV charging, solar pumps, and solar lights across India — delivered by SAMAR SOLUTIONS INDIA PVT. LTD., an authorized Tata Power partner.',
+  description: 
+    'Solar rooftop and EV charging solutions across India — delivered by SAMAR SOLUTIONS INDIA PVT. LTD., an authorised Tata Power partner.',
   generator: 'v0.app',
   openGraph: {
     type: 'website',
@@ -56,7 +57,7 @@ const organizationJsonLd = {
   telephone: phones[0].href.replace('tel:', ''),
   sameAs: socialLinks.map((link) => link.href),
   description:
-    'Engineering, Procurement, and Construction (EPC) for solar rooftop systems, EV charging infrastructure, and renewable-energy projects in India.',
+    'Solar rooftop and EV charging infrastructure solutions for renewable-energy projects in India.',
 }
 
 export default function RootLayout({

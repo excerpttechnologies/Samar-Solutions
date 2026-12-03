@@ -20,7 +20,7 @@ export function Section({
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        'relative overflow-hidden py-20 md:py-28 lg:py-32',
+        'relative overflow-hidden py-10 md:py-14 lg:py-16',
         tone === 'default' && 'bg-[linear-gradient(180deg,#ffffff_0%,#f5f7fa_100%)]',
         tone === 'muted' && 'bg-[linear-gradient(135deg,#f5f7fa_0%,#ffffff_50%,#f5f7fa_100%)]',
         tone === 'soft' && 'bg-[linear-gradient(135deg,#f5f7fa_0%,#ffffff_45%,#f5f7fa_100%)]',
