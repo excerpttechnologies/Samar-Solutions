@@ -27,8 +27,10 @@ export default function EvPage() {
         eyebrow="EV Charging Solutions"
         title="EV charging infrastructure designed for reliability, safety, and everyday use"
         intro="SAMAR helps organizations plan, install, and maintain EV charging — covering charger selection, electrical infrastructure, installation, commissioning, and ongoing support."
-        image="/images/ev-charging.png"
-        imageAlt="Electric vehicle charging infrastructure"
+        image="/images/ev-charging/tata-power-ev-charging-facility.webp"
+        imageAlt="Tata Power EZ Charge facility with multiple electric cars parked at charging points"
+        imageLayout="large"
+        imageAspect="3/2"
       />
 
       <Section labelledBy="ev-types-title" className="bg-[linear-gradient(180deg,#0b2a4a_0%,#073b70_55%,#073b70_100%)] text-white">
@@ -65,7 +67,7 @@ export default function EvPage() {
 
       <Section tone="ink" labelledBy="ev-install-title" className="overflow-hidden">
         <div className="relative grid items-center gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-5">
             <SectionHeading
               id="ev-install-title"
               tone="ink"
@@ -82,9 +84,15 @@ export default function EvPage() {
               ))}
             </ul>
           </div>
-          <figure className="lg:col-span-6">
-            <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] border border-white/10 bg-white/5">
-              <Image src="/images/ev-charging.png" alt="EV charger installation" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+          <figure className="lg:col-span-7">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/5 shadow-xl">
+              <Image
+                src="/images/ev-charging/tata-power-ev-charging-stations.webp"
+                alt="Two green Tata Power EZ Charge stations at an outdoor EV charging installation"
+                fill
+                sizes="(min-width: 1024px) 54vw, 100vw"
+                className="object-cover"
+              />
             </div>
           </figure>
         </div>
@@ -111,7 +119,14 @@ export default function EvPage() {
         </div>
       </Section>
 
-      <CtaBand title="Planning EV charging for your site?" body="Discuss your location, usage, and infrastructure needs to plan the right EV charging solution." />
+      <CtaBand
+        title="Planning EV charging for your site?"
+        body="Discuss your location, usage, and infrastructure needs to plan the right EV charging solution."
+        image={{
+          src: '/images/ev-charging/tata-power-ev-charging-car.webp',
+          alt: 'Tata electric vehicle connected to a Tata Power EZ Charge station outdoors',
+        }}
+      />
     </>
   )
 }

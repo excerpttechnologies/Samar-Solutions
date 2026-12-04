@@ -10,6 +10,8 @@ export function PageHero({
   image,
   imageAlt,
   imageNote,
+  imageLayout = 'default',
+  imageAspect = '4/3',
   cta = true,
   ctaLabel = `Call ${CONTACT.primary.display}`,
   ctaHref = `tel:${CONTACT.primary.tel}`,
@@ -20,6 +22,8 @@ export function PageHero({
   image?: string
   imageAlt?: string
   imageNote?: string | null
+  imageLayout?: 'default' | 'enlarged' | 'large'
+  imageAspect?: '4/3' | '16/9' | '16/10' | '3/2' | '7/5'
   cta?: boolean
   ctaLabel?: string
   ctaHref?: string
@@ -61,8 +65,16 @@ export function PageHero({
             )}
           </div>
           {image && (
-            <figure className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#00529b]/10 bg-white shadow-xl">
+            <figure
+              className={
+                imageLayout === 'large'
+                  ? 'lg:-ml-[30px] lg:col-span-5 lg:max-w-[38rem] lg:w-[calc(44vw_-_2rem)]'
+                  : imageLayout === 'enlarged'
+                    ? 'lg:-ml-[30px] lg:col-span-5 lg:w-[122%]'
+                    : 'lg:col-span-5'
+              }
+            >
+              <div className={`relative ${imageAspect === '16/9' ? 'aspect-[16/9]' : imageAspect === '16/10' ? 'aspect-[16/10]' : imageAspect === '3/2' ? 'aspect-[3/2]' : imageAspect === '7/5' ? 'aspect-[7/5]' : 'aspect-[4/3]'} overflow-hidden rounded-3xl border border-[#00529b]/10 bg-white shadow-xl`}>
                 <Image
                   src={image}
                   alt={imageAlt ?? ''}

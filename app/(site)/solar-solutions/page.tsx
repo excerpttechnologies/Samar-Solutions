@@ -26,8 +26,9 @@ export default function SolarPage() {
         eyebrow="Solar Solutions"
         title="Solar rooftop solutions engineered for performance, reliability, and long-term value"
         intro="SAMAR SOLUTIONS INDIA PVT. LTD. provides comprehensive solar rooftop solutions — from site survey and system design to supply, installation, net-metering assistance, and ongoing maintenance."
-        image="/images/projects/03-elevated-rooftop-solar-urban.webp"
-        imageAlt="Elevated rooftop solar installation above an urban neighbourhood"
+        image="/images/solar/solar-rooftop-clear-sky.webp"
+        imageAlt="Large rooftop solar panel installation under a clear outdoor sky"
+        imageLayout="enlarged"
         imageNote={null}
       />
 

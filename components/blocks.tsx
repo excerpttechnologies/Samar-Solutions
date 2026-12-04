@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Check, Compass, MapPin, PackageCheck, Settings, Wrench } from 'lucide-react'
 import { projectJourney } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -111,17 +112,19 @@ export function Disclaimer({ children }: { children: React.ReactNode }) {
 export function CtaBand({
   title = "Let's Build a Smarter Energy Future Together.",
   body = 'Tell us about your site and requirements. Our team will help you plan the right solar or EV charging solution.',
+  image,
 }: {
   title?: string
   body?: string
+  image?: { src: string; alt: string }
 }) {
   return (
     <section aria-labelledby="cta-band-title" className="relative overflow-hidden bg-[#073b70] py-10 text-ink-foreground md:py-14">
       <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(120deg,#073b70_0%,#00529b_45%,#239b68_70%,#0b2a4a_100%)]" />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.14),transparent_38%),radial-gradient(ellipse_at_bottom_right,rgba(243,154,50,0.22),transparent_35%)]" />
       <div aria-hidden="true" className="absolute inset-0 opacity-[0.1] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:56px_56px]" />
-      <div className="relative mx-auto max-w-7xl px-4 md:px-6">
-        <div className="max-w-3xl">
+      <div className={cn('relative mx-auto max-w-7xl px-4 md:px-6', image && 'grid gap-8 md:grid-cols-12 md:items-center')}>
+        <div className={cn('max-w-3xl', image && 'md:col-span-7')}>
           <p className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f39a32]">
             <span aria-hidden="true" className="h-px w-10 bg-[#f39a32]/70" />
             Start Your Project
@@ -133,6 +136,19 @@ export function CtaBand({
             {body}
           </p>
         </div>
+        {image && (
+          <figure className="md:col-span-5">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border border-white/15 bg-white/5 shadow-xl">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </figure>
+        )}
       </div>
     </section>
   )
